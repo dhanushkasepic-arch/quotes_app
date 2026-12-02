@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:quotes_app/presentation/bloc/quotes/quotes_bloc.dart';
 import 'package:quotes_app/presentation/bloc/quotes/quotes_state.dart';
 
@@ -21,6 +22,9 @@ class _QuotesPageState extends State<QuotesPage> {
   @override
   void initState() {
     super.initState();
+    context.read<QuotesBloc>().add(
+      const QuotesRequestedEvent(),
+    );
 
     _scrollController.addListener(() {
 
@@ -55,14 +59,7 @@ class _QuotesPageState extends State<QuotesPage> {
       body: BlocBuilder<QuotesBloc, QuotesState>(
         builder: (context, state) {
           if (state is QuotesInitialState) {
-            return Center(
-              child: ElevatedButton(
-                onPressed: () {
-                  context.read<QuotesBloc>().add(const QuotesRequestedEvent());
-                },
-                child: Text('Get Quotes'),
-              ),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
           if (state is QuotesLoadingState) {
             return const Center(child: CircularProgressIndicator());
@@ -71,12 +68,17 @@ class _QuotesPageState extends State<QuotesPage> {
             return ListView.builder(
               controller: _scrollController,
               itemCount: state.quotes.length,
+                //how many list items to generate based on the number of quotes currently in the state.
+                //state.quotes contains the accumulated list
               itemBuilder: (context, index) {
                 final quote = state.quotes[index];
 
                 return ListTile(
                   title: Text(quote.quote),
                   subtitle: Text(quote.author),
+                  onTap: () {
+                    context.push('/quotes/${quote.id}');
+                  },
                 );
               },
             );
@@ -97,6 +99,9 @@ class _QuotesPageState extends State<QuotesPage> {
                 return ListTile(
                   title: Text(quote.quote),
                   subtitle: Text(quote.author),
+                  onTap: () {
+                    context.push('/quotes/${quote.id}');
+                  },
                 );
               },
             );

@@ -5,10 +5,25 @@ import 'package:quotes_app/presentation/bloc/quote_details/quote_details_state.d
 
 import '../bloc/quote_details/quote_details_event.dart';
 
+class QuoteDetailsPage extends StatefulWidget {
+  final int id;
 
-class QuoteDetailsPage extends StatelessWidget {
-   QuoteDetailsPage({super.key});
-  int testID=1;
+  const QuoteDetailsPage({super.key, required this.id});
+  @override
+  State<QuoteDetailsPage> createState() => _QuoteDetailsPageState();
+}
+
+class _QuoteDetailsPageState extends State<QuoteDetailsPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<QuoteDetailsBloc>().add(
+      QuoteDetailsRequestedEvent(id: widget.id),
+    );
+
+    //initState() runs when the page's state is first created.
+    // context.read<QuoteDetailsBloc>() gets the existing BLoC without subscribing to it.
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,49 +31,25 @@ class QuoteDetailsPage extends StatelessWidget {
       body: BlocBuilder<QuoteDetailsBloc, QuoteDetailsState>(
         builder: (context, state) {
           if (state is QuoteDetailsInitialState) {
-            return  Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    context.read<QuoteDetailsBloc>().add(
-                      QuoteDetailsRequestedEvent(id: testID),
-                    );
-                  },
-                  child: Text('Get Quote Details'),
-                )
-            );
+            return const Center(child: CircularProgressIndicator());
           }
-          if(state is QuoteDetailsLoadingState) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+          if (state is QuoteDetailsLoadingState) {
+            return const Center(child: CircularProgressIndicator());
           }
-          if(state is QuoteDetailsSuccessState){
+          if (state is QuoteDetailsSuccessState) {
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text( ' ${state.quote.quote}'),
+                  Text(' ${state.quote.quote}'),
                   SizedBox(height: 10),
-                  Text( ' ${state.quote.author}'),
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<QuoteDetailsBloc>().add(
-                         QuoteDetailsRequestedEvent(id: testID),
-
-                      );
-                      testID+=1;
-                    },
-                    child: Text('Get Quote Details'),
-                  )
-
+                  Text(' ${state.quote.author}'),
                 ],
               ),
             );
           }
-          if(state is QuoteDetailsFailureState){
-            return  Center(
-              child: Text(state.message),
-            );
+          if (state is QuoteDetailsFailureState) {
+            return Center(child: Text(state.message));
           }
 
           return const SizedBox.shrink();

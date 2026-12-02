@@ -87,6 +87,7 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
           hasMore: currentState.hasMore,
         ));
 
+
         print(e);
       }
     } , transformer: droppable());

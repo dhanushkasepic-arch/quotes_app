@@ -12,7 +12,6 @@ class QuoteRemoteDataSource {
     return QuoteModel.fromJson(response.data);
   }
 
-
   Future<QuoteModel> getQuoteById(int id) async {
     final response = await dio.get('/quotes/$id');
 
@@ -23,7 +22,6 @@ class QuoteRemoteDataSource {
     required int limit,
     required int skip,
   }) async {
-
     // Sends a GET request to /quotes with PAGINATION parameters.
     // Dio converts these parameters into URL query parameters.
     // Example: /quotes?limit=10&skip=0
@@ -32,7 +30,6 @@ class QuoteRemoteDataSource {
       '/quotes',
       queryParameters: {'limit': limit, 'skip': skip},
     );
-    print(response.data);
 
     // Extracts the list of quote OBJECTS  from the API response
     // this response also contains more information like total,skip, and limit
@@ -45,12 +42,10 @@ class QuoteRemoteDataSource {
     return quotes.map((json) => QuoteModel.fromJson(json)).toList();
   }
 
-// Note how model is used instead of quote
+  // Note how model is used instead of quote
 
-// Liskov Substitution Principle (LSP):
-// QuoteModel extends Quote and can be used wherever a Quote is expected.
-// It adds JSON conversion functionality without changing the expected
-// behaviour of the Quote entity.
-
-
+  // Liskov Substitution Principle (LSP):
+  // QuoteModel extends Quote and can be used wherever a Quote is expected.
+  // It adds JSON conversion functionality without changing the expected
+  // behaviour of the Quote entity.
 }

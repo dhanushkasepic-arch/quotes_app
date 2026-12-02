@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
-import 'package:quotes_app/presentation/pages/quote_details_page.dart';
-import 'package:quotes_app/presentation/pages/quotes_page.dart';
-import 'package:quotes_app/presentation/pages/random_quote_page.dart';
+import 'presentation/routes/app_router.dart';
 
 import 'data/datasources/quote_remote_data_source.dart';
 import 'data/repositories/quote_repository_impl.dart';
@@ -46,8 +44,8 @@ class MyAPP extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: QuoteDetailsPage()
+    return MaterialApp.router(
+      routerConfig: appRouter,
     );
   }
 }
