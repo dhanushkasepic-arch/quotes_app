@@ -6,6 +6,7 @@ plugins {
 }
 
 android {
+    flavorDimensions += "environment"
     namespace = "com.example.quotes_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
@@ -35,6 +36,17 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    productFlavors {
+        create("dev") {
+            dimension = "environment"
+            applicationIdSuffix = ".dev"
+        }
+
+        create("prod") {
+            dimension = "environment"
         }
     }
 }

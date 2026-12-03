@@ -32,7 +32,7 @@ class _QuotesPageState extends State<QuotesPage> {
           _scrollController.position.maxScrollExtent -
               _scrollController.position.pixels;
 
-      print('Remaining: $remaining');
+
 
 
 
