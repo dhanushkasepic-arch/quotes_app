@@ -31,3 +31,8 @@ class NotFoundFailure extends Failure {
 class UnexpectedFailure extends Failure {
   const UnexpectedFailure() : super('An unexpected error occurred.');
 }
+
+class AccountAlreadyExistsFailure extends Failure {
+  const AccountAlreadyExistsFailure()
+      : super('An account with this email already exists.');
+}

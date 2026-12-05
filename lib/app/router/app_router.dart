@@ -7,12 +7,36 @@ import '../../presentation/pages/random_quote_page.dart';
 import '../../presentation/layouts/app_shell.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../presentation/bloc/quotes/quotes_bloc.dart';
+import '../../presentation/bloc/login/login_bloc.dart';
+import '../../presentation/bloc/register/register_bloc.dart';
+import '../../presentation/pages/login_page.dart';
+import '../../presentation/pages/register_page.dart';
 
 import '../di/injection_container.dart';
 import '../../presentation/bloc/random_quote/random_quote_bloc.dart';
 
 final GoRouter appRouter = GoRouter(
+  initialLocation: '/login',
   routes: [
+
+    GoRoute(
+      path: '/login',
+      builder: (context, state) {
+        return BlocProvider(
+          create: (_) => sl<LoginBloc>(),
+          child: const LoginPage(),
+        );
+      },
+    ),
+    GoRoute(
+      path: '/register',
+      builder: (context, state) {
+        return BlocProvider(
+          create: (_) => sl<RegisterBloc>(),
+          child: const RegisterPage(),
+        );
+      },
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return AppShell(navigationShell: navigationShell);
@@ -21,6 +45,7 @@ final GoRouter appRouter = GoRouter(
         // Home branch
         StatefulShellBranch(
           routes: [
+
             GoRoute(
               path: '/',
               builder: (context, state) {

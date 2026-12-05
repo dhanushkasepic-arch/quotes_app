@@ -9,16 +9,28 @@ Failure mapExceptionToFailure(Object exception) {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
+      case DioExceptionType.transformTimeout:
         return const NetworkFailure();
 
+
       case DioExceptionType.badResponse:
-        if (exception.response?.statusCode == 404) {
-          return const NotFoundFailure();
+        switch (exception.response?.statusCode) {
+          case 404:
+            return const NotFoundFailure();
+
+          case 409:
+            return const AccountAlreadyExistsFailure();
+
+          default:
+            return const ServerFailure();
         }
+      case DioExceptionType.cancel:
+        return const UnexpectedFailure();
 
-        return const ServerFailure();
+      case DioExceptionType.badCertificate:
+        return const NetworkFailure();
 
-      default:
+      case DioExceptionType.unknown:
         return const UnexpectedFailure();
     }
   }
